@@ -2,7 +2,7 @@ name: Update Citations
 
 on:
   schedule:
-    - cron: "0 6 * * 1"   # Every Monday at 06:00 UTC
+    - cron: "0 6 * * *"   # Everyday at 06:00 UTC
   workflow_dispatch:        # Adds a "Run workflow" button in GitHub
 
 permissions:
