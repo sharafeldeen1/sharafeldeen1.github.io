@@ -1,0 +1,41 @@
+name: Update Citations
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Every Monday at 06:00 UTC
+  workflow_dispatch:        # Adds a "Run workflow" button in GitHub
+
+permissions:
+  contents: write           # Required so the workflow can push citations.json
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scholarly
+        run: pip install scholarly
+
+      - name: Run Python script
+        env:
+          SCHOLAR_USER: ${{ vars.SCHOLAR_USER }}
+        run: python scripts/update_citations.py
+
+      - name: Commit updated citations.json
+        run: |
+          if git diff --quiet -- citations.json; then
+            echo "No changes to citations.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.gov"
+          git add citations.json
+          git commit -m "chore: update citations.json"
+          git push
