@@ -25,7 +25,7 @@ jobs:
 
       - name: Run Python script
         env:
-          SCHOLAR_USER: ${{ vars.SCHOLAR_USER }}
+          SCHOLAR_USER: "ZyonBLUAAAAJ"
         run: python scripts/update_citations.py
 
       - name: Commit updated citations.json
