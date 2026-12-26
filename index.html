@@ -1839,6 +1839,16 @@ He has authored or co-authored multiple peer-reviewed journal articles, conferen
                 });
             });
         });
+        fetch("./citations.json", { cache: "no-store" })
+    .then((r) => r.ok ? r.json() : Promise.reject())
+    .then((d) => {
+      if (d.citations) {
+        // document.getElementById("citations").textContent = Number(d.citations).toLocaleString();
+          alert(Number(d.citations).toLocaleString());
+          alert(Number(d.h_index).toLocaleString());
+      }
+    })
+    .catch(() => {});
     </script>
 </body>
 </html>
