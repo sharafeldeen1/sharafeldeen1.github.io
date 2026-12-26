@@ -21,6 +21,33 @@
     <link rel="icon" type="image/png" href="images/favicon.ico.ico">
     <link rel="shortcut icon" href="images/favicon.ico.ico">
     <meta name="google-site-verification" content="gEc6r-R38NcEYflnfmt6WWI3tZ-8vRU73MJf22sNMNc" />
+    <script>
+        $(document).ready(function () {
+            fetch("./citations.json", { cache: "no-store" })
+            .then((r) => r.ok ? r.json() : Promise.reject())
+            .then((d) => {
+              if (d.citations) {
+                // document.getElementById("citations").textContent = Number(d.citations).toLocaleString();
+                  // alert(Number(d.citations).toLocaleString());
+                  // alert(Number(d.h_index).toLocaleString());
+                  $("#citations-val")
+                    .attr("value", d.citations)
+                    .text(Number(d.citations).toLocaleString("en-US"));
+                  $("#hindex-val")
+                        .attr("value", d.h_index)
+                        .text(Number(d.h_index).toLocaleString("en-US"));
+                  
+                  $("#citations-val2")
+                        .text(Number(d.citations).toLocaleString("en-US"));
+                  $("#hindex-val2")
+                        .attr("value", d.h_index)
+                        .text(Number(d.h_index).toLocaleString("en-US"));
+              }
+            })
+            .catch(() => {});
+        });
+        
+    </script>
 </head>
 <body>
 
@@ -1839,28 +1866,28 @@ He has authored or co-authored multiple peer-reviewed journal articles, conferen
                 });
             });
         });
-        fetch("./citations.json", { cache: "no-store" })
-    .then((r) => r.ok ? r.json() : Promise.reject())
-    .then((d) => {
-      if (d.citations) {
-        // document.getElementById("citations").textContent = Number(d.citations).toLocaleString();
-          // alert(Number(d.citations).toLocaleString());
-          // alert(Number(d.h_index).toLocaleString());
-          $("#citations-val")
-            .attr("value", d.citations)
-            .text(Number(d.citations).toLocaleString("en-US"));
-          $("#hindex-val")
-                .attr("value", d.h_index)
-                .text(Number(d.h_index).toLocaleString("en-US"));
-          
-          $("#citations-val2")
-                .text(Number(d.citations).toLocaleString("en-US"));
-          $("#hindex-val2")
-                .attr("value", d.h_index)
-                .text(Number(d.h_index).toLocaleString("en-US"));
-      }
-    })
-    .catch(() => {});
+        // fetch("./citations.json", { cache: "no-store" })
+        //     .then((r) => r.ok ? r.json() : Promise.reject())
+        //     .then((d) => {
+        //       if (d.citations) {
+        //         // document.getElementById("citations").textContent = Number(d.citations).toLocaleString();
+        //           // alert(Number(d.citations).toLocaleString());
+        //           // alert(Number(d.h_index).toLocaleString());
+        //           $("#citations-val")
+        //             .attr("value", d.citations)
+        //             .text(Number(d.citations).toLocaleString("en-US"));
+        //           $("#hindex-val")
+        //                 .attr("value", d.h_index)
+        //                 .text(Number(d.h_index).toLocaleString("en-US"));
+                  
+        //           $("#citations-val2")
+        //                 .text(Number(d.citations).toLocaleString("en-US"));
+        //           $("#hindex-val2")
+        //                 .attr("value", d.h_index)
+        //                 .text(Number(d.h_index).toLocaleString("en-US"));
+        //       }
+        //     })
+        //     .catch(() => {});
     </script>
 </body>
 </html>
