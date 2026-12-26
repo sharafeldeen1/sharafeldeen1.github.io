@@ -68,7 +68,7 @@
                     <a href="tel:+1318427-0122" target="_blank"><i class="material-symbols-outlined">phone</i> +1 (318) 427-0122</a>
                     <!-- <span><i class="material-symbols-outlined">phone</i>+1 (318) 427-0122</span> -->
                     <!--fa-solid fa-phone-->
-                    <span><i class="material-symbols-outlined">trending_up</i>Citations: 1,026 | H-Index: 18</span><!--fa-solid fa-arrow-trend-up-->
+                    <span style="white-space: pre-wrap;"><i class="material-symbols-outlined">trending_up</i>Citations: <data id="citations-val" value="1026">1,026</data> | H-Index: <data id="hindex-val" value="18">18</data></span><!--fa-solid fa-arrow-trend-up-->
                 </div>
 
                 <!-- Academic & Social Links Row -->
@@ -660,11 +660,11 @@ He has authored or co-authored multiple peer-reviewed journal articles, conferen
                         <span class="stat-label">Patents</span>
                     </a>
                     <div class="stat-item">
-                        <span class="stat-number">1,026</span>
+                        <span class="stat-number" id="citations-val2">1,026</span>
                         <span class="stat-label">Total Citations</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number">18</span>
+                        <span class="stat-number" id="hindex-val2">18</span>
                         <span class="stat-label">H-Index</span>
                     </div>
                 </div>
@@ -1846,6 +1846,18 @@ He has authored or co-authored multiple peer-reviewed journal articles, conferen
         // document.getElementById("citations").textContent = Number(d.citations).toLocaleString();
           alert(Number(d.citations).toLocaleString());
           alert(Number(d.h_index).toLocaleString());
+          $("#citations-val")
+            .attr("value", d.citations)
+            .text(Number(d.citations).toLocaleString("en-US"));
+          $("#hindex-val")
+                .attr("value", d.h_index)
+                .text(Number(d.h_index).toLocaleString("en-US"));
+          
+          $("#citations-val2")
+                .text(Number(d.citations).toLocaleString("en-US"));
+          $("#hindex-val2")
+                .attr("value", d.h_index)
+                .text(Number(d.h_index).toLocaleString("en-US"));
       }
     })
     .catch(() => {});
