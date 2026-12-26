@@ -1844,8 +1844,8 @@ He has authored or co-authored multiple peer-reviewed journal articles, conferen
     .then((d) => {
       if (d.citations) {
         // document.getElementById("citations").textContent = Number(d.citations).toLocaleString();
-          alert(Number(d.citations).toLocaleString());
-          alert(Number(d.h_index).toLocaleString());
+          // alert(Number(d.citations).toLocaleString());
+          // alert(Number(d.h_index).toLocaleString());
           $("#citations-val")
             .attr("value", d.citations)
             .text(Number(d.citations).toLocaleString("en-US"));
