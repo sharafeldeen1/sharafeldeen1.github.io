@@ -21,12 +21,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install scholarly
-        run: pip install scholarly "bibtexparser<2"
+      - name: Install serpapi
+        run:  pip install serpapi
 
       - name: Run Python script
         env:
-          SCHOLAR_USER: "ZyonBLUAAAAJ"
+          SCHOLAR_USER: ""
         run: python scripts/update_citations.py
 
       - name: Commit updated citations.json
