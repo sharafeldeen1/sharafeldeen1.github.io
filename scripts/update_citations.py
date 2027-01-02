@@ -2,9 +2,11 @@ import serpapi
 import json
 from datetime import datetime, timezone
 import os
+from pathlib import Path
 
 scholar_id = os.environ.get("SCHOLAR_ID")
 API_KEY = os.environ.get("SERPAPI_KEY")
+out_path = Path("citations.json")
 
 if not API_KEY:
     raise ValueError("SERPAPI_KEY is not configured")
