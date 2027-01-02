@@ -798,6 +798,9 @@
             }
         }
         @media (max-width: 768px) {
+            .top1000-grid {
+                grid-template-columns: 1fr;
+            }
             nav {
                 padding: 10px 10px;
             }
