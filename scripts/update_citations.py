@@ -1,23 +1,24 @@
+import serpapi
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 import os
-from scholarly import scholarly
 
-scholar_id = "ZyonBLUAAAAJ"
-out_path = Path("citations.json")
+scholar_id = os.environ.get("SCHOLAR_ID")
+API_KEY = os.environ.get("SERPAPI_KEY")
 
-author = scholarly.search_author_id(scholar_id)
-author = scholarly.fill(author, sections=["indices"])
+if not API_KEY:
+    raise ValueError("SERPAPI_KEY is not configured")
 
-citations = author.get("citedby")
-if not citations:
-    raise RuntimeError("Could not fetch valid citation count")
+client = serpapi.Client(api_key=API_KEY)
+results = client.search({
+  "engine": "google_scholar_author",
+  "author_id": scholar_id
+})
 
 data = {
-    "citations": citations,
-    "h_index": author.get("hindex"),
-    "i10_index": author.get("i10index"),
+    "citations": results["cited_by"]["table"][0]["citations"]["all"],
+    "h_index": results["cited_by"]["table"][1]["h_index"]["all"],
+    "i10_index": results["cited_by"]["table"][2]["i10_index"]["all"],
     "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 }
 
